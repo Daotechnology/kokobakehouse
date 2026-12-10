@@ -1,6 +1,7 @@
 import { CalendarDays, Clock, MapPin } from 'lucide-react';
 import { deliveryInfo } from '@/features/delivery/deliveryInfo';
 import { formatNaira } from '@/lib/formatNaira';
+import { imageUrl } from '@/lib/imageUrl';
 import styles from './Hero.module.css';
 
 const ICON_PROPS = { size: 20, strokeWidth: 1.75, 'aria-hidden': true } as const;
@@ -11,12 +12,12 @@ export function Hero() {
       <picture className={styles.photo}>
         <source
           media="(min-width: 48rem)"
-          srcSet="/images/hero-wide-1280.webp 1280w, /images/hero-wide-1920.webp 1920w"
+          srcSet={`${imageUrl('hero-wide-1280.webp')} 1280w, ${imageUrl('hero-wide-1920.webp')} 1920w`}
           sizes="100vw"
         />
         <img
-          src="/images/hero-tall-600.webp"
-          srcSet="/images/hero-tall-600.webp 600w, /images/hero-tall-900.webp 900w"
+          src={imageUrl('hero-tall-600.webp')}
+          srcSet={`${imageUrl('hero-tall-600.webp')} 600w, ${imageUrl('hero-tall-900.webp')} 900w`}
           sizes="100vw"
           width={600}
           height={900}
