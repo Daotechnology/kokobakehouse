@@ -1,4 +1,3 @@
-// Turns full-size source photos into the WebP sizes the page requests.
 // Usage: node scripts/optimize-images.mjs <folder with hero.jpg, meat-pie.jpg, ...>
 import { mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
@@ -12,7 +11,7 @@ if (!sourceDir) {
 
 const outputDir = path.resolve('public/images');
 const jobs = [
-  // The hero source is a tall phone photo; this band is the one that is pies from edge to edge.
+  // source is portrait, so pick the band with the most pies
   {
     output: 'hero-wide',
     source: 'hero.jpg',

@@ -1,7 +1,7 @@
 .footer {
   background: var(--color-cocoa);
   color: var(--color-ash-on-cocoa);
-  /* Leaves room for the floating order bar so it never covers the last line */
+  /* clear the fixed order bar */
   padding-bottom: 7.5rem;
 }
 

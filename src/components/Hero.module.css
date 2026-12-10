@@ -1,5 +1,3 @@
-/* The first screen is the bakery's shopfront: a photo of the food fills it, a painted sign
-   hangs from the top edge, and the delivery facts sit on a dark baseboard. */
 .hero {
   position: relative;
   isolation: isolate;
@@ -39,7 +37,7 @@
   animation: hang 750ms var(--ease-out) 120ms both;
 }
 
-/* Scalloped awning edge */
+/* awning edge */
 .sign::after {
   content: '';
   position: absolute;
@@ -54,7 +52,7 @@
 .name {
   font-family: var(--font-sign);
   font-weight: 400;
-  /* Sized against the sign, not the viewport, so "Bakehouse" always fits on one line */
+  /* cqi so the name scales with the sign, not the viewport */
   font-size: clamp(2.75rem, 16cqi, 5.25rem);
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;

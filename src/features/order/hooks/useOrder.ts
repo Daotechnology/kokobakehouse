@@ -3,7 +3,6 @@ import { deliveryInfo } from '@/features/delivery/deliveryInfo';
 import type { MenuItem } from '@/features/menu/types';
 import type { Order, Quantities } from '../types';
 
-// High enough for a family weekend, low enough to catch a stuck tap.
 export const MAX_QUANTITY_PER_ITEM = 30;
 
 export function useOrder(items: readonly MenuItem[]) {

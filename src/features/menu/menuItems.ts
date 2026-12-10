@@ -21,7 +21,7 @@ export const menuItems: readonly MenuItem[] = [
     id: 'small-chops',
     name: 'Small chops pack',
     description:
-      '20 pieces of puff-puff, samosa, spring rolls and peppered gizzard. Enough for a small party, or a very good Saturday.',
+      '20 pieces of puff-puff, samosa, spring rolls and peppered gizzard. Good for a small party.',
     priceNaira: 6500,
     image: 'small-chops',
     imageAlt: 'A bowl of round, golden puff-puff',
