@@ -1,0 +1,44 @@
+.hero {
+  background: var(--color-crust);
+  padding: var(--space-12) var(--space-4) var(--space-8);
+}
+
+.inner {
+  width: 100%;
+  container-type: inline-size;
+  max-width: var(--measure);
+}
+
+.sign {
+  font-family: var(--font-sign);
+  font-weight: 400;
+  /* Sized against the column, not the viewport, so "Bakehouse" never overflows the split layout */
+  font-size: clamp(3rem, 15cqi, 6.5rem);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+}
+
+.sign span {
+  display: block;
+}
+
+.announcement {
+  margin-top: var(--space-6);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+}
+
+.intro {
+  margin-top: var(--space-3);
+  max-width: 30rem;
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+    padding: var(--space-16) var(--space-12);
+  }
+}

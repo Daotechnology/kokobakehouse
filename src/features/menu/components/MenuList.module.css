@@ -1,0 +1,14 @@
+.heading {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.note {
+  margin-top: var(--space-1);
+  color: var(--color-ash);
+}
+
+.list {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+}
