@@ -13,6 +13,8 @@ npm run dev
 
 Other scripts: `npm run build`, `npm run preview`, `npm run lint`, `npm run format`.
 
+`npm run deploy` builds and publishes `dist/` to the `gh-pages` branch, which GitHub Pages serves at https://daotechnology.github.io/kokobakehouse/.
+
 The WhatsApp number lives in `.env` as `VITE_WHATSAPP_NUMBER`, in international format without the + (0800 000 0000 → `2348000000000`).
 
 ## Structure
