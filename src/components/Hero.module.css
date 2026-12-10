@@ -1,28 +1,67 @@
+/* The first screen is the bakery's shopfront: a photo of the food fills it, a painted sign
+   hangs from the top edge, and the delivery facts sit on a dark baseboard. */
 .hero {
-  background: var(--color-crust);
-  padding-block: var(--space-10) var(--space-8);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--color-cocoa);
 }
 
-.layout {
-  display: grid;
-  gap: var(--space-8);
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
 }
 
-.copy {
+.photo img {
   width: 100%;
-  container-type: inline-size;
+  height: 100%;
+  object-fit: cover;
+  animation: settle 1600ms var(--ease-out) both;
+}
+
+.signArea {
+  flex: 1;
+  padding-bottom: var(--space-12);
 }
 
 .sign {
-  font-family: var(--font-sign);
-  font-weight: 400;
-  /* Sized against the column, not the viewport, so "Bakehouse" never overflows */
-  font-size: clamp(3rem, 15cqi, 7rem);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
+  position: relative;
+  width: min(100%, 31rem);
+  container-type: inline-size;
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  background: var(--color-crust);
+  filter: drop-shadow(0 10px 16px rgb(43 23 9 / 0.3));
+  transform-origin: top center;
+  animation: hang 750ms var(--ease-out) 120ms both;
 }
 
-.sign span {
+/* Scalloped awning edge */
+.sign::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: radial-gradient(circle at 50% 0, var(--color-crust) 13.5px, transparent 14px) 0 0 /
+    28px 14px repeat-x;
+}
+
+.name {
+  font-family: var(--font-sign);
+  font-weight: 400;
+  /* Sized against the sign, not the viewport, so "Bakehouse" always fits on one line */
+  font-size: clamp(2.75rem, 16cqi, 5.25rem);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  color: var(--color-cocoa);
+}
+
+.name span {
   display: block;
 }
 
@@ -30,14 +69,15 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-control);
   background: var(--color-cocoa);
   color: var(--color-flour);
-  font-size: var(--text-lg);
+  font-size: 1.0625rem;
   font-weight: 700;
   line-height: var(--leading-snug);
+  white-space: nowrap;
 }
 
 .statusDot {
@@ -51,45 +91,14 @@
 
 .intro {
   margin-top: var(--space-4);
-  max-width: 28rem;
   font-size: 1.0625rem;
-}
-
-.facts {
-  display: grid;
-  margin-top: var(--space-6);
-  max-width: 30rem;
-  border-top: 1px solid rgb(43 23 9 / 0.18);
-}
-
-.fact {
-  display: grid;
-  grid-template-columns: auto 5.5rem 1fr;
-  align-items: baseline;
-  gap: var(--space-3);
-  padding-block: var(--space-3);
-  border-bottom: 1px solid rgb(43 23 9 / 0.18);
-}
-
-.fact svg {
-  align-self: center;
-}
-
-.fact dt {
-  color: #5c4433;
-  font-size: var(--text-sm);
-}
-
-.fact dd {
-  font-weight: 700;
-  line-height: var(--leading-snug);
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   padding: 0 var(--space-6);
   border: 2px solid var(--color-cocoa);
   border-radius: var(--radius-control);
@@ -106,33 +115,89 @@
   color: var(--color-crust);
 }
 
-.photoFrame {
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-photo);
-  background: var(--color-crust-soft);
+.baseboard {
+  background: var(--color-cocoa);
+  color: var(--color-flour);
 }
 
-.photoFrame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: auto 4.75rem 1fr;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.fact svg {
+  align-self: center;
+  color: var(--color-crust);
+}
+
+.fact dt {
+  color: var(--color-ash-on-cocoa);
+  font-size: var(--text-sm);
+}
+
+.fact dd {
+  font-weight: 700;
+  line-height: var(--leading-snug);
+}
+
+@keyframes hang {
+  from {
+    transform: translateY(-105%);
+  }
+  70% {
+    transform: translateY(1.5%) rotate(-0.4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (min-width: 24rem) {
+  .status {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (min-width: 48rem) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+    padding-block: var(--space-6);
+  }
+
+  .fact {
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-3);
+    row-gap: 0;
+  }
+
+  .fact svg {
+    grid-row: span 2;
+    align-self: start;
+    margin-top: 2px;
+  }
 }
 
 @media (min-width: 60rem) {
-  .hero {
-    padding-block: var(--space-16);
-  }
-
-  .layout {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-16);
-  }
-
-  /* Arched top echoes a shopfront window */
-  .photoFrame {
-    aspect-ratio: 1;
-    border-radius: 999px 999px var(--radius-photo) var(--radius-photo);
+  .sign {
+    padding: var(--space-12) var(--space-10) var(--space-8);
+    width: min(100%, 34rem);
   }
 }

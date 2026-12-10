@@ -47,7 +47,7 @@ export function OrderBar({ order }: OrderBarProps) {
               </span>
             </button>
           ) : (
-            <p className={styles.empty}>Nothing added yet</p>
+            <p className={styles.empty}>No items yet</p>
           )}
           <WhatsAppOrderLink order={order} />
         </div>

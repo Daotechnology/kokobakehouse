@@ -8,9 +8,26 @@ const ICON_PROPS = { size: 20, strokeWidth: 1.75, 'aria-hidden': true } as const
 export function Hero() {
   return (
     <header className={styles.hero}>
-      <div className={`page-width ${styles.layout}`}>
-        <div className={styles.copy}>
-          <h1 className={styles.sign}>
+      <picture className={styles.photo}>
+        <source
+          media="(min-width: 48rem)"
+          srcSet="/images/hero-wide-1280.webp 1280w, /images/hero-wide-1920.webp 1920w"
+          sizes="100vw"
+        />
+        <img
+          src="/images/hero-tall-600.webp"
+          srcSet="/images/hero-tall-600.webp 600w, /images/hero-tall-900.webp 900w"
+          sizes="100vw"
+          width={600}
+          height={900}
+          alt="A bowl piled high with golden, crimped meat pies fresh from the oven"
+          fetchPriority="high"
+        />
+      </picture>
+
+      <div className={`page-width ${styles.signArea}`}>
+        <div className={styles.sign}>
+          <h1 className={styles.name}>
             <span>Koko</span> <span>Bakehouse</span>
           </h1>
           <p className={styles.status}>
@@ -20,42 +37,34 @@ export function Hero() {
           <p className={styles.intro}>
             Bread, meat pies and small chops, baked in the morning and brought to your door.
           </p>
-          <dl className={styles.facts}>
-            <div className={styles.fact}>
-              <CalendarDays {...ICON_PROPS} />
-              <dt>Delivery</dt>
-              <dd>
-                {deliveryInfo.days}, {deliveryInfo.hours}
-              </dd>
-            </div>
-            <div className={styles.fact}>
-              <Clock {...ICON_PROPS} />
-              <dt>Order by</dt>
-              <dd>{deliveryInfo.orderCutoff}</dd>
-            </div>
-            <div className={styles.fact}>
-              <MapPin {...ICON_PROPS} />
-              <dt>Areas</dt>
-              <dd>
-                {deliveryInfo.areas}, {formatNaira(deliveryInfo.feeNaira)} per order
-              </dd>
-            </div>
-          </dl>
           <a href="#menu" className={styles.cta}>
             See this weekend's menu
           </a>
         </div>
-        <div className={styles.photoFrame}>
-          <img
-            src="/images/hero-640.webp"
-            srcSet="/images/hero-640.webp 640w, /images/hero-1100.webp 1100w"
-            sizes="(min-width: 60rem) 32rem, 100vw"
-            width={640}
-            height={640}
-            alt="A pile of golden, crimped meat pies fresh from the oven"
-            fetchPriority="high"
-          />
-        </div>
+      </div>
+
+      <div className={styles.baseboard}>
+        <dl className={`page-width ${styles.facts}`}>
+          <div className={styles.fact}>
+            <CalendarDays {...ICON_PROPS} />
+            <dt>Delivery</dt>
+            <dd>
+              {deliveryInfo.days}, {deliveryInfo.hours}
+            </dd>
+          </div>
+          <div className={styles.fact}>
+            <Clock {...ICON_PROPS} />
+            <dt>Order by</dt>
+            <dd>{deliveryInfo.orderCutoff}</dd>
+          </div>
+          <div className={styles.fact}>
+            <MapPin {...ICON_PROPS} />
+            <dt>Areas</dt>
+            <dd>
+              {deliveryInfo.areas}, {formatNaira(deliveryInfo.feeNaira)} per order
+            </dd>
+          </div>
+        </dl>
       </div>
     </header>
   );

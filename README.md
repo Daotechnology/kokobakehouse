@@ -48,7 +48,8 @@ src/
 
 - **React + Vite + TypeScript, and nothing else heavy.** There are no routes, server data or forms, so there's no router, data-fetching or form library.
 - **Quantities on the page, not in the chat.** Customers pick quantities before ordering, so the bakery gets an itemised order with a total. If nothing is picked, the button still opens WhatsApp with a general enquiry.
-- **Layout built around ordering.** Delivery facts sit in the hero, where people decide whether the bakery reaches them. On desktop, the menu and a sticky "Your order" panel sit side by side, so the basket never covers the menu. On phones the menu is one column, and a bar at the bottom shows the running total and expands into the full basket.
+- **The first screen is a shopfront.** A photo of the food fills the screen, a yellow sign with a scalloped awning edge hangs from the top, and the delivery facts sit on a dark baseboard. On load the sign drops into place and the photo settles; that is the only ambient motion, and it is switched off for reduced-motion users. Phones get a tall crop of the photo, wider screens a wide one.
+- **Layout built around ordering.** On desktop, the menu and a sticky "Your order" panel sit side by side, so the basket never covers the menu. On phones the menu is one column, and a bar at the bottom shows the running total and expands into the full basket.
 - **A menu with hierarchy, not a card grid.** The party pack is featured large; the other items are photo rows, like a printed menu. A count badge on each photo shows what is in the order.
 - **Fast on mobile data.** Photos are WebP, served at 400 or 800px wide depending on the screen, and below-the-fold images load lazily. The hero photo is preloaded. Two fonts are loaded, Latin subset only: Shrikhand for the name and Figtree for text.
 - **Placeholder content.** Photos are free-licence stock from Pexels, standing in until the bakery supplies its own. Prices, delivery days, hours, areas, the delivery fee and the order cut-off are realistic but invented, and need confirming with the client. They live in `features/menu/menuItems.ts` and `features/delivery/deliveryInfo.ts`.
@@ -56,4 +57,4 @@ src/
 
 ## Lighthouse (mobile, production build, run locally)
 
-Performance 99, Accessibility 100, Best Practices 100, SEO 100.
+Performance 100, Accessibility 100, Best Practices 100, SEO 100.

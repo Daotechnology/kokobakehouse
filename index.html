@@ -13,8 +13,18 @@
       rel="preload"
       as="image"
       type="image/webp"
-      imagesrcset="/images/hero-640.webp 640w, /images/hero-1100.webp 1100w"
-      imagesizes="(min-width: 60rem) 32rem, 100vw"
+      media="(min-width: 48rem)"
+      imagesrcset="/images/hero-wide-1280.webp 1280w, /images/hero-wide-1920.webp 1920w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      media="(max-width: 47.99rem)"
+      imagesrcset="/images/hero-tall-600.webp 600w, /images/hero-tall-900.webp 900w"
+      imagesizes="100vw"
       fetchpriority="high"
     />
     <title>Koko Bakehouse | Weekend delivery</title>
