@@ -1,0 +1,20 @@
+.ordering {
+  padding-block: var(--space-12) var(--space-16);
+}
+
+.panelColumn {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .ordering {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: var(--space-12);
+    padding-block: var(--space-16) var(--space-20);
+  }
+
+  .panelColumn {
+    display: block;
+  }
+}

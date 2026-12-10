@@ -1,0 +1,42 @@
+.empty {
+  color: var(--color-ash);
+}
+
+.lines {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.line,
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.quantity {
+  color: var(--color-ash);
+  font-weight: 700;
+}
+
+.totals {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--color-rule);
+}
+
+.totalRow dt {
+  color: var(--color-ash);
+}
+
+.grandTotal {
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.grandTotal dt {
+  color: var(--color-cocoa);
+}

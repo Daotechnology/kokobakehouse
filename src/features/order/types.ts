@@ -6,3 +6,11 @@ export interface OrderLine {
   item: MenuItem;
   quantity: number;
 }
+
+export interface Order {
+  lines: readonly OrderLine[];
+  itemCount: number;
+  subtotalNaira: number;
+  deliveryFeeNaira: number;
+  totalNaira: number;
+}

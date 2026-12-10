@@ -24,6 +24,12 @@
   text-underline-offset: 3px;
 }
 
+@media (min-width: 64rem) {
+  .footer {
+    padding-bottom: var(--space-10);
+  }
+}
+
 .credit {
   font-size: var(--text-sm);
 }

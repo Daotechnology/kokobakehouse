@@ -1,6 +1,7 @@
 import type { Quantities } from '@/features/order/types';
 import type { MenuItem } from '../types';
-import { MenuCard } from './MenuCard';
+import { FeaturedMenuItem } from './FeaturedMenuItem';
+import { MenuRow } from './MenuRow';
 import styles from './MenuSection.module.css';
 
 interface MenuSectionProps {
@@ -12,17 +13,32 @@ interface MenuSectionProps {
 }
 
 export function MenuSection({ items, quantities, maxQuantity, onAdd, onRemove }: MenuSectionProps) {
+  const featuredItem = items.find((item) => item.featured);
+  const otherItems = items.filter((item) => item !== featuredItem);
+
   return (
-    <section id="menu" className={`page-width ${styles.section}`} aria-labelledby="menu-heading">
-      <div className={styles.header}>
-        <h2 id="menu-heading" className={styles.heading}>
-          This weekend's menu
-        </h2>
-        <p className={styles.note}>Tap + to add items. Your total shows at the bottom.</p>
-      </div>
-      <ul className={styles.grid}>
-        {items.map((item) => (
-          <MenuCard
+    <section id="menu" className={styles.section} aria-labelledby="menu-heading">
+      <h2 id="menu-heading" className={styles.heading}>
+        This weekend's menu
+      </h2>
+      <p className={styles.note}>Everything is baked the morning it goes out.</p>
+
+      {featuredItem?.featured && (
+        <div className={styles.featured}>
+          <FeaturedMenuItem
+            item={featuredItem}
+            label={featuredItem.featured.label}
+            quantity={quantities[featuredItem.id] ?? 0}
+            maxQuantity={maxQuantity}
+            onAdd={() => onAdd(featuredItem.id)}
+            onRemove={() => onRemove(featuredItem.id)}
+          />
+        </div>
+      )}
+
+      <ul className={styles.list}>
+        {otherItems.map((item) => (
+          <MenuRow
             key={item.id}
             item={item}
             quantity={quantities[item.id] ?? 0}

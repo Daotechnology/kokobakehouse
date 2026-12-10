@@ -1,0 +1,68 @@
+.featured {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-crust-soft);
+}
+
+.photo {
+  aspect-ratio: 16 / 10;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+}
+
+.label {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-crust);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.name {
+  margin-top: var(--space-3);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.description {
+  margin-top: var(--space-2);
+  color: var(--color-ash);
+  max-width: 26rem;
+}
+
+.purchase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.price {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 40rem) {
+  .featured {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .photo {
+    aspect-ratio: auto;
+    min-height: 18rem;
+  }
+
+  .body {
+    justify-content: center;
+    padding: var(--space-8);
+  }
+}

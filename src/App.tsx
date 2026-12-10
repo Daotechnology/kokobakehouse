@@ -1,31 +1,34 @@
 import { Hero } from '@/components/Hero';
 import { SiteFooter } from '@/components/SiteFooter';
-import { DeliveryDetails } from '@/features/delivery/components/DeliveryDetails';
 import { HowItWorks } from '@/features/delivery/components/HowItWorks';
 import { MenuSection } from '@/features/menu/components/MenuSection';
 import { menuItems } from '@/features/menu/menuItems';
 import { OrderBar } from '@/features/order/components/OrderBar';
+import { OrderPanel } from '@/features/order/components/OrderPanel';
 import { MAX_QUANTITY_PER_ITEM, useOrder } from '@/features/order/hooks/useOrder';
+import styles from './App.module.css';
 
 export function App() {
-  const order = useOrder(menuItems);
+  const { quantities, order, addOne, removeOne } = useOrder(menuItems);
 
   return (
     <>
       <Hero />
-      <main>
-        <DeliveryDetails />
+      <main className={`page-width ${styles.ordering}`}>
         <MenuSection
           items={menuItems}
-          quantities={order.quantities}
+          quantities={quantities}
           maxQuantity={MAX_QUANTITY_PER_ITEM}
-          onAdd={order.addOne}
-          onRemove={order.removeOne}
+          onAdd={addOne}
+          onRemove={removeOne}
         />
-        <HowItWorks />
+        <div className={styles.panelColumn}>
+          <OrderPanel order={order} />
+        </div>
       </main>
+      <HowItWorks />
       <SiteFooter />
-      <OrderBar lines={order.lines} itemCount={order.itemCount} totalNaira={order.totalNaira} />
+      <OrderBar order={order} />
     </>
   );
 }

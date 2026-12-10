@@ -1,26 +1,27 @@
-import { deliveryInfo } from '@/features/delivery/deliveryInfo';
+import { env } from '@/lib/env';
 import { formatNaira } from '@/lib/formatNaira';
-import type { OrderLine } from '../types';
+import type { Order } from '../types';
 
-export function buildOrderMessage(lines: readonly OrderLine[], totalNaira: number): string {
+export function buildOrderMessage(order: Order): string {
   const greeting = "Hello Koko Bakehouse, I'd like to order for weekend delivery";
 
-  if (lines.length === 0) {
+  if (order.lines.length === 0) {
     return `${greeting}. What do you have this weekend?`;
   }
 
-  const itemLines = lines.map(({ item, quantity }) => `- ${quantity} x ${item.name}`);
-
   return [
     `${greeting}:`,
-    ...itemLines,
-    `Items total: ${formatNaira(totalNaira)} (plus ${formatNaira(deliveryInfo.feeNaira)} delivery)`,
+    ...order.lines.map(({ item, quantity }) => `- ${quantity} x ${item.name}`),
+    '',
+    `Items: ${formatNaira(order.subtotalNaira)}`,
+    `Delivery: ${formatNaira(order.deliveryFeeNaira)}`,
+    `Total: ${formatNaira(order.totalNaira)}`,
     '',
     'Delivery day (Saturday or Sunday):',
     'Address:',
   ].join('\n');
 }
 
-export function buildWhatsAppLink(phoneNumber: string, message: string): string {
-  return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+export function buildWhatsAppLink(order: Order): string {
+  return `https://wa.me/${env.whatsappNumber}?text=${encodeURIComponent(buildOrderMessage(order))}`;
 }

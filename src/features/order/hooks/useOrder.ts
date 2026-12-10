@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { deliveryInfo } from '@/features/delivery/deliveryInfo';
 import type { MenuItem } from '@/features/menu/types';
-import type { OrderLine, Quantities } from '../types';
+import type { Order, Quantities } from '../types';
 
 // High enough for a family weekend, low enough to catch a stuck tap.
 export const MAX_QUANTITY_PER_ITEM = 30;
@@ -16,18 +17,25 @@ export function useOrder(items: readonly MenuItem[]) {
     });
   };
 
-  const lines: OrderLine[] = items
+  const lines = items
     .map((item) => ({ item, quantity: quantities[item.id] ?? 0 }))
     .filter((line) => line.quantity > 0);
 
   const itemCount = lines.reduce((sum, line) => sum + line.quantity, 0);
-  const totalNaira = lines.reduce((sum, line) => sum + line.quantity * line.item.priceNaira, 0);
+  const subtotalNaira = lines.reduce((sum, line) => sum + line.quantity * line.item.priceNaira, 0);
+  const deliveryFeeNaira = itemCount > 0 ? deliveryInfo.feeNaira : 0;
+
+  const order: Order = {
+    lines,
+    itemCount,
+    subtotalNaira,
+    deliveryFeeNaira,
+    totalNaira: subtotalNaira + deliveryFeeNaira,
+  };
 
   return {
     quantities,
-    lines,
-    itemCount,
-    totalNaira,
+    order,
     addOne: (itemId: string) => changeQuantity(itemId, 1),
     removeOne: (itemId: string) => changeQuantity(itemId, -1),
   };

@@ -12,7 +12,7 @@ if (!sourceDir) {
 
 const outputDir = path.resolve('public/images');
 const jobs = {
-  hero: { widths: [640, 1100], aspect: 4 / 5 },
+  hero: { widths: [640, 1100], aspect: 1, position: 'attention' },
   'meat-pie': { widths: [400, 800], aspect: 4 / 3 },
   'agege-bread': { widths: [400, 800], aspect: 4 / 3 },
   'small-chops': { widths: [400, 800], aspect: 4 / 3 },
@@ -21,11 +21,11 @@ const jobs = {
 
 await mkdir(outputDir, { recursive: true });
 
-for (const [name, { widths, aspect }] of Object.entries(jobs)) {
+for (const [name, { widths, aspect, position }] of Object.entries(jobs)) {
   for (const width of widths) {
     const height = Math.round(width / aspect);
     await sharp(path.join(sourceDir, `${name}.jpg`))
-      .resize(width, height, { fit: 'cover', position: 'attention' })
+      .resize(width, height, { fit: 'cover', position: position ?? 'attention' })
       .webp({ quality: 72 })
       .toFile(path.join(outputDir, `${name}-${width}.webp`));
   }
