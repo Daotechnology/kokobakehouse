@@ -11,9 +11,6 @@ export function SiteFooter() {
           Questions before you order? WhatsApp or call{' '}
           <a href={`tel:+${env.whatsappNumber}`}>{formatNigerianPhone(env.whatsappNumber)}</a>.
         </p>
-        <p className={styles.credit}>
-          Photos from <a href="https://www.pexels.com">Pexels</a>.
-        </p>
       </div>
     </footer>
   );
