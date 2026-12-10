@@ -1,0 +1,29 @@
+.footer {
+  background: var(--color-cocoa);
+  color: var(--color-ash-on-cocoa);
+  /* Leaves room for the floating order bar so it never covers the last line */
+  padding-bottom: 7.5rem;
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-cocoa-soft);
+}
+
+.name {
+  font-family: var(--font-sign);
+  font-size: var(--text-xl);
+  color: var(--color-crust);
+}
+
+.footer a {
+  color: var(--color-flour);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.credit {
+  font-size: var(--text-sm);
+}

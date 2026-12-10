@@ -1,4 +1,5 @@
 import '@fontsource/shrikhand/latin-400.css';
+import '@fontsource-variable/figtree/wght.css';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
 import { StrictMode } from 'react';

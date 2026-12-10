@@ -1,3 +1,4 @@
+import { deliveryInfo } from '@/features/delivery/deliveryInfo';
 import { formatNaira } from '@/lib/formatNaira';
 import type { OrderLine } from '../types';
 
@@ -13,7 +14,7 @@ export function buildOrderMessage(lines: readonly OrderLine[], totalNaira: numbe
   return [
     `${greeting}:`,
     ...itemLines,
-    `Total: ${formatNaira(totalNaira)}`,
+    `Items total: ${formatNaira(totalNaira)} (plus ${formatNaira(deliveryInfo.feeNaira)} delivery)`,
     '',
     'Delivery day (Saturday or Sunday):',
     'Address:',

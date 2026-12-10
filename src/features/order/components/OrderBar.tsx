@@ -12,22 +12,26 @@ interface OrderBarProps {
 
 export function OrderBar({ lines, itemCount, totalNaira }: OrderBarProps) {
   const href = buildWhatsAppLink(env.whatsappNumber, buildOrderMessage(lines, totalNaira));
-  const summary =
-    itemCount === 0
-      ? 'Nothing picked yet'
-      : `${itemCount} ${itemCount === 1 ? 'item' : 'items'}, ${formatNaira(totalNaira)}`;
 
   return (
-    <div className={styles.bar}>
-      <p className={styles.summary} aria-live="polite">
-        {summary}
-      </p>
-      <a className={styles.orderButton} href={href} target="_blank" rel="noopener noreferrer">
-        Order on WhatsApp
-      </a>
-      <p className={styles.hint}>
-        WhatsApp opens with your order written out. Add your address, then send.
-      </p>
+    <div className={styles.dock}>
+      <div className={styles.bar}>
+        <p className={styles.summary} aria-live="polite">
+          {itemCount === 0 ? (
+            <span className={styles.empty}>Nothing added yet</span>
+          ) : (
+            <>
+              <span className={styles.count}>
+                {itemCount} {itemCount === 1 ? 'item' : 'items'}
+              </span>
+              <span className={styles.total}>{formatNaira(totalNaira)}</span>
+            </>
+          )}
+        </p>
+        <a className={styles.orderButton} href={href} target="_blank" rel="noopener noreferrer">
+          Order on WhatsApp
+        </a>
+      </div>
     </div>
   );
 }

@@ -27,12 +27,10 @@ export function QuantityStepper({
       >
         <Minus size={18} strokeWidth={2.25} aria-hidden="true" />
       </button>
-      <output className={styles.count} aria-live="polite">
-        {quantity}
-      </output>
+      <output className={styles.count}>{quantity}</output>
       <button
         type="button"
-        className={styles.button}
+        className={`${styles.button} ${styles.add}`}
         onClick={onAdd}
         disabled={quantity >= max}
         aria-label={`Add one ${itemName}`}
